@@ -1,0 +1,16 @@
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+redis:
+  consumerGroup: notification-group
+  consumerName: service-consumer-1
+  streams:
+    - "outbox.event.OrderCreatedEvent"
+    - "outbox.event.OrderWithChangedStatusEvent"
+    # Adicione novas chaves aqui no futuro
+
+server:
+  port: 8082
